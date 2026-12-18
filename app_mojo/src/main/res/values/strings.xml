@@ -703,6 +703,7 @@
     <string name="preference_theme_color_reset">Reset</string>
     <string name="preference_theme_color_lightness">Lightness</string>
     <string name="preference_theme_color_darkness">Darkness</string>
+    <string name="instance_picker_title">Instances</string>
     <string name="slider_value_range">Enter a number from %1$d to %2$d</string>
     <string name="slider_tap_hint">Tap here to type a value</string>
     <string name="slider_tap_hint_values">Tap a value or its name to type it</string>
