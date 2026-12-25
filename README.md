@@ -60,6 +60,7 @@ If you are building on Windows:
 - [x] Make the launcher fully m3
 - [x] Online and Offline account skin manager
 - [x] MobileGlues version bumped 2.0.1.1(I think so?)
+- [x] fclplugin and fclplugin_V2 support
 - [ ] LTW: switch to a color-renderable format for framebuffers
 - [ ] Modpack management tool
 - [ ] MMC-compatible instance import
