@@ -18,6 +18,8 @@ import android.util.Log;
 import git.artdeell.mojo.Logger;
 import git.artdeell.mojo.Tools;
 import git.artdeell.mojo.game.renderer.impl.GLESRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.MGRenderSpec;
+import git.artdeell.mojo.game.renderer.impl.SFPEWRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.MesaRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.PluginRenderSpec;
 import git.artdeell.mojo.game.renderer.impl.PluginV2RenderSpec;
@@ -84,14 +86,14 @@ public class GameRenderer {
             case MESA_RENDERER: return new MesaRenderSpec();
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
-            case MOBILEGLUES_RENDERER: return new GLESRenderSpec.MgRenderSpec();
-            case SFPEW_RENDERER: return new GLESRenderSpec.SFPEWRenderSpec();
+            case MOBILEGLUES_RENDERER: return new MGRenderSpec();
+            case SFPEW_RENDERER: return new SFPEWRenderSpec();
             default:
                 if (renderer != null && renderer.startsWith(PluginManager.RENDERER_TAG_PREFIX)) {
                     String pkg = renderer.substring(PluginManager.RENDERER_TAG_PREFIX.length());
                     // Check V2 plugins first
                     for (RendererV2Plugin p : PluginManager.getRendererV2Plugins(context)) {
-                        if (p.packageName.equals(pkg)) return new PluginV2RenderSpec(pkg);
+                        if (p.key.equals(pkg)) return new PluginV2RenderSpec(pkg);
                     }
                     // Then V1 plugins
                     for (RendererPlugin p : PluginManager.getRendererPlugins(context)) {
@@ -122,8 +124,8 @@ public class GameRenderer {
             case MESA_RENDERER: return new MesaRenderSpec();
             case MESA_RENDERER_EXT: return new MesaRenderSpec.ExtMesaRenderSpec();
             case LEGACYZINK_RENDERER: return new MesaRenderSpec.LegacyZinkRenderSpec();
-            case MOBILEGLUES_RENDERER: return new GLESRenderSpec.MgRenderSpec();
-            case SFPEW_RENDERER: return new GLESRenderSpec.SFPEWRenderSpec();
+            case MOBILEGLUES_RENDERER: return new MGRenderSpec();
+            case SFPEW_RENDERER: return new SFPEWRenderSpec();
             default:
                 if (renderer != null && renderer.startsWith(PluginManager.RENDERER_TAG_PREFIX)) {
                     return new PluginRenderSpec(renderer.substring(PluginManager.RENDERER_TAG_PREFIX.length()));

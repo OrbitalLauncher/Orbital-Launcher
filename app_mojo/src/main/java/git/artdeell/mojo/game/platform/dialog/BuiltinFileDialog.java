@@ -290,7 +290,7 @@ public final class BuiltinFileDialog {
             label.setTextColor(MaterialColors.getColor(label, R.attr.colorOnSurfaceVariant));
             row.addView(label, new LinearLayout.LayoutParams(dp(host, 20),
                     ViewGroup.LayoutParams.WRAP_CONTENT));
-            SeekBar bar = new SeekBar(host);
+            SeekBar bar = new com.kdt.ExpressiveSeekBar(host);
             bar.setMax(255);
             bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
                 @Override public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -1499,13 +1499,13 @@ public final class BuiltinFileDialog {
 
     /** Confirms deletion then removes the entry (recursively for folders). */
     private static void confirmDelete(Activity host, State state, File entry) {
-        new MaterialAlertDialogBuilder(host)
+        git.artdeell.mojo.utils.MicroAnimations.holdToDelete(new MaterialAlertDialogBuilder(host)
                 .setTitle(R.string.global_delete)
                 .setMessage(host.getString(R.string.file_manager_delete_confirm, entry.getName()))
                 .setPositiveButton(R.string.global_yes, (d, w) ->
                         deleteEntries(host, state, Collections.singletonList(entry)))
                 .setNegativeButton(R.string.global_no, null)
-                .show();
+                .show());
     }
 
     /** Deletes the entries off the UI thread, behind a progress dialog. */
@@ -1856,14 +1856,14 @@ public final class BuiltinFileDialog {
     private static void confirmDeleteSelected(Activity host, State state) {
         List<File> selected = new ArrayList<>(state.selection);
         if (selected.isEmpty()) return;
-        new MaterialAlertDialogBuilder(host)
+        git.artdeell.mojo.utils.MicroAnimations.holdToDelete(new MaterialAlertDialogBuilder(host)
                 .setTitle(R.string.global_delete)
                 .setMessage(host.getString(R.string.file_manager_delete_selected_confirm,
                         selected.size()))
                 .setPositiveButton(R.string.global_yes, (dialog, which) ->
                         deleteEntries(host, state, selected))
                 .setNegativeButton(R.string.global_no, null)
-                .show();
+                .show());
     }
 
     private static void onRowLongClick(Activity host, State state, EntryAdapter adapter, int position) {
