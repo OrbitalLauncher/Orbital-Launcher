@@ -50,7 +50,7 @@ public class RendererListPreference extends ListPreference {
             downloadButton.setOnClickListener(v -> {
                 Context context = getContext();
                 if (context instanceof Activity) {
-                    Tools.openURL((Activity) context, "https://copper.maxjubayeryt.com/renderers");
+                    Tools.openURL((Activity) context, "https://orbitallauncher.github.io/Website/Renderers/");
                 }
             });
         }
